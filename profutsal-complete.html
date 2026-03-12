@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProFutsal Arena | Premium Court Rentals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#0d59f2",
+          "background-light": "#f5f6f8",
+          "background-dark": "#101622",
+        },
+        fontFamily: { "display": ["Inter", "sans-serif"] },
+        borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: 100dvh; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .slot-btn.selected {
+    border-color: #0d59f2 !important;
+    background-color: rgba(13,89,242,0.07) !important;
+  }
+  .slot-btn.selected .slot-time-text { color: #0d59f2 !important; }
+</style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+
+<!-- ============================================================
+     PAGE 1: BERANDA (FUSTAL4.html)
+     ============================================================ -->
+<div class="page active" id="page-beranda">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 w-full bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="mx-auto flex max-w-7xl items-center justify-between p-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-3xl">sports_soccer</span>
+        <h2 class="text-xl font-black tracking-tight text-slate-900 dark:text-white uppercase">ProFutsal Arena</h2>
+      </div>
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Fasilitas</a>
+        <a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Harga</a>
+        <a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Promosi</a>
+        <a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <button class="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-primary">Masuk</button>
+        <button onclick="goTo('page-booking')" class="rounded-lg bg-primary px-5 py-2 text-sm font-bold text-white shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all">Booking Lapangan</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative h-[600px] w-full overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center" style='background-image: linear-gradient(rgba(16,22,34,0.7), rgba(16,22,34,0.4)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBL5nmm3Pgr-mQrdwnXYm0m_vN_ZRRO89LHMofnFt67iAmKiNvdOLO6BySY5t6SOTwPkUcT8-G71pnm9keF4hnHdpksODLo91ajQqVewkFYnyQD--nVu8nH-c0iXLcLE5YeBJxQiXEuTR-9FY73qtanXyqrkOScSozlWTlaoo3_RSNj4g19Dd1huA3PTQ7eAM7DPkYFXDXBZQhXVy5XhLGmZey78Wl9QIioZ5yz5uCRsSqxl64TwjNTfsRnxQu3oPQZmvGvFMzIkBYx");'></div>
+      <div class="relative mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-4 text-center">
+        <span class="mb-4 inline-block rounded-full bg-primary/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary backdrop-blur-sm border border-primary/30">Pengalaman Olahraga Elit</span>
+        <h1 class="max-w-4xl text-5xl font-black leading-tight text-white md:text-7xl lg:text-8xl tracking-tighter">PANGGUNG PARA <span class="text-primary">JUARA</span></h1>
+        <p class="mt-6 max-w-2xl text-lg text-slate-200 md:text-xl">Rasakan lantai standar internasional, pencahayaan profesional, dan fasilitas terbaik. Pesan slot Anda di destinasi futsal utama di kota ini.</p>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <button onclick="goTo('page-booking')" class="flex items-center justify-center gap-2 rounded-xl bg-primary px-10 py-4 text-lg font-bold text-white shadow-xl shadow-primary/40 hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined">calendar_month</span> Booking Sekarang
+          </button>
+          <button class="flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-10 py-4 text-lg font-bold text-white backdrop-blur-md hover:bg-white/20 transition-all">Lihat Harga</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="mx-auto max-w-7xl px-4 py-20">
+      <div class="mb-16 flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <h3 class="text-sm font-black uppercase tracking-widest text-primary">Fasilitas Kelas Dunia</h3>
+          <h2 class="mt-2 text-4xl font-black text-slate-900 dark:text-white md:text-5xl tracking-tight">Siap untuk Kick Off?</h2>
+          <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">Kami menyediakan lebih dari sekadar permukaan untuk bermain. Nikmati pengalaman olahraga premium yang lengkap dengan fasilitas yang dirancang untuk para atlet.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm hover:shadow-xl hover:border-primary/30 transition-all">
+          <div class="mb-6 inline-flex size-14 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <span class="material-symbols-outlined text-3xl">shower</span>
+          </div>
+          <h3 class="mb-3 text-xl font-bold dark:text-white">Ruang Ganti</h3>
+          <p class="text-slate-600 dark:text-slate-400">Pancuran individu yang bersih, loker digital yang aman, dan area perawatan profesional untuk pemulihan pasca-pertandingan.</p>
+        </div>
+        <div class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm hover:shadow-xl hover:border-primary/30 transition-all">
+          <div class="mb-6 inline-flex size-14 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <span class="material-symbols-outlined text-3xl">coffee</span>
+          </div>
+          <h3 class="mb-3 text-xl font-bold dark:text-white">Kafe Olahraga</h3>
+          <p class="text-slate-600 dark:text-slate-400">Isi ulang energi dengan protein shake, camilan sehat, dan kopi premium sambil menonton pertandingan lainnya di area lounge kami.</p>
+        </div>
+        <div class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm hover:shadow-xl hover:border-primary/30 transition-all">
+          <div class="mb-6 inline-flex size-14 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <span class="material-symbols-outlined text-3xl">local_parking</span>
+          </div>
+          <h3 class="mb-3 text-xl font-bold dark:text-white">Parkir Aman</h3>
+          <p class="text-slate-600 dark:text-slate-400">Ruang parkir yang luas dan terang dengan keamanan 24/7. Akses mudah untuk Anda dan seluruh tim Anda tepat di pintu masuk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="bg-slate-100 dark:bg-slate-950 py-24">
+      <div class="mx-auto max-w-7xl px-4 text-center">
+        <h2 class="text-4xl font-black text-slate-900 dark:text-white md:text-5xl tracking-tight">Harga Fleksibel</h2>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">Pilih waktu yang sesuai dengan tim Anda.</p>
+        <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div class="flex flex-col rounded-3xl bg-white dark:bg-slate-900 p-10 shadow-lg border border-slate-200 dark:border-slate-800 transition-transform hover:-translate-y-2">
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Luar Jam Sibuk</h4>
+            <div class="mt-6 flex items-baseline justify-center gap-1">
+              <span class="text-5xl font-black text-primary">$40</span>
+              <span class="text-slate-500 font-medium">/ jam</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-500">Ideal untuk latihan &amp; bermain santai</p>
+            <div class="my-8 space-y-4 text-left">
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Hari kerja sebelum pukul 17:00</div>
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Termasuk 2 Air Mineral</div>
+            </div>
+            <button onclick="goTo('page-booking')" class="mt-auto rounded-xl bg-slate-100 dark:bg-slate-800 py-4 text-sm font-bold text-slate-900 dark:text-white hover:bg-primary hover:text-white transition-all">Pilih Slot</button>
+          </div>
+          <div class="relative flex flex-col rounded-3xl bg-white dark:bg-slate-900 p-10 shadow-2xl border-2 border-primary transition-transform hover:-translate-y-2 scale-105">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-black uppercase tracking-widest text-white">Populer</div>
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Jam Sibuk</h4>
+            <div class="mt-6 flex items-baseline justify-center gap-1">
+              <span class="text-5xl font-black text-primary">$65</span>
+              <span class="text-slate-500 font-medium">/ jam</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-500">Performa puncak di bawah lampu</p>
+            <div class="my-8 space-y-4 text-left">
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Sore Hari &amp; Akhir Pekan</div>
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Lampu Stadion LED Penuh</div>
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Akses Papan Skor Digital</div>
+            </div>
+            <button onclick="goTo('page-booking')" class="mt-auto rounded-xl bg-primary py-4 text-sm font-bold text-white shadow-lg shadow-primary/30 hover:opacity-90 transition-all">Booking Slot Utama</button>
+          </div>
+          <div class="flex flex-col rounded-3xl bg-white dark:bg-slate-900 p-10 shadow-lg border border-slate-200 dark:border-slate-800 transition-transform hover:-translate-y-2">
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Turnamen</h4>
+            <div class="mt-6 flex items-baseline justify-center gap-1">
+              <span class="text-5xl font-black text-primary">$180</span>
+              <span class="text-slate-500 font-medium">/ acara</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-500">Pengambilalihan fasilitas lengkap</p>
+            <div class="my-8 space-y-4 text-left">
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Durasi 4+ Jam</div>
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Koordinasi Wasit</div>
+              <div class="flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Sistem PA &amp; Panggung Trofi</div>
+            </div>
+            <button onclick="goTo('page-booking')" class="mt-auto rounded-xl bg-slate-100 dark:bg-slate-800 py-4 text-sm font-bold text-slate-900 dark:text-white hover:bg-primary hover:text-white transition-all">Tanya Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotions / Latest News -->
+    <section class="mx-auto max-w-7xl px-4 py-24">
+      <div class="mb-12 flex items-center justify-between">
+        <div>
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Promosi &amp; Berita</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-1">Jangan lewatkan penawaran dan acara khusus kami.</p>
+        </div>
+        <button class="hidden md:flex items-center gap-2 text-primary font-bold hover:underline">Lihat Semua Postingan <span class="material-symbols-outlined">arrow_forward</span></button>
+      </div>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <article class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm transition-all hover:shadow-lg">
+          <div class="h-48 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzyBwpsWznPjML1puSJ2uFk_QIiLkpf_PX0LKoMe1-HZoxvSa71-XaZIR-J-sczjtmmsfPDeC94t1yb2O1h6i6e97xXVkiBAT0keT8eWXosJNmLDrkWXk5Z0Bu0DLgoGO_wepx0yN7f7mTCl9k9EY-M1PMUte2xjo9GKvAIUl_Nx-3A8GIkDieFoNMbxsTdcK6ZoTJWfEtHHK2EXrMaGArwrUsOJF0hD4UrNZGdXqeByLr9wB4-rFVfoEBmc8NWMtSX59A_BrD7Ubc");'></div>
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-primary">Turnamen</span>
+            <h3 class="mt-2 text-xl font-bold dark:text-white">Pendaftaran Summer Cup 2024 Dibuka</h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">Bergabunglah dengan turnamen futsal amatir terbesar di wilayah ini. Hadiah utama senilai $2.000 menanti.</p>
+            <div class="mt-6 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">5 menit baca</span>
+              <button class="text-sm font-bold text-primary">Baca Selengkapnya</button>
+            </div>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm transition-all hover:shadow-lg">
+          <div class="h-48 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPMlbV4s1FuDMDiEd0qFkr-ONMa2aQalOXs8iiBwHKmiNMgcjavp4aLlX3mqO8m6_PVLHMnFRdMufq7W7I21H3N8aQ7uxat0RdmbNUYEBiyfyOTnyuY6VTbw9TW2iIa2LLjI8H5uuTpdlUrZ7r13kO0lAj2dwuRW_jwa5p-D0Lq-STUFg0sKlncHG9MSfMQtdkcQaHI4ID4R1YbFR8RM5XnPymhxoXCKwCeDKVVJo6HXdzytjz7SyQCaGf5lP8zetdKg871sW4-34M");'></div>
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-orange-500">Penjualan Kilat</span>
+            <h3 class="mt-2 text-xl font-bold dark:text-white">Diskon Early Bird 50%</h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">Pesan slot hari kerja sebelum pukul 10:00 dan dapatkan harga setengah selama bulan Mei.</p>
+            <div class="mt-6 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">2 menit baca</span>
+              <button class="text-sm font-bold text-primary">Baca Selengkapnya</button>
+            </div>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm transition-all hover:shadow-lg">
+          <div class="h-48 w-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCgyXWXeU2awuVYuqXgn-qs0Jvg2UxlHgERWpSPSJjTRTtE0mdpisrzXj5D5spxowmEVRLdgkM4xNZQEFq2kzrsv9K2qrFQeu9dCW9UrZQfcD6PvlZXrHSbbAWIfrO37i3bOGVF0v1gCFvfZ-Lz1kaxyBcIWeb3mbl7dFFAA6_gwVxEcwJqbiprQ-JFr__6G0mNdwd6b0Ku5CwBaUjbnfFXFojZ0GWWVPeHpBxMGxbGqG2DtHPwmJYa49Fwiycd_0ziKT4ihoekCYpC");'></div>
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Fitur</span>
+            <h3 class="mt-2 text-xl font-bold dark:text-white">Sistem Perekaman Sorotan Baru</h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">Jangan lewatkan satu gol pun! Kami telah memasang kamera bertenaga AI untuk menangkap momen pertandingan terbaik Anda.</p>
+            <div class="mt-6 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">4 menit baca</span>
+              <button class="text-sm font-bold text-primary">Baca Selengkapnya</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="mx-auto max-w-7xl px-4 py-20">
+      <div class="relative overflow-hidden rounded-3xl bg-primary px-8 py-16 text-center text-white shadow-2xl shadow-primary/40">
+        <div class="absolute -right-24 -top-24 size-96 rounded-full bg-white/10 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 size-96 rounded-full bg-black/10 blur-3xl"></div>
+        <div class="relative z-10">
+          <h2 class="text-4xl font-black md:text-5xl">Siap untuk Kick Off?</h2>
+          <p class="mx-auto mt-6 max-w-xl text-lg text-white/80">Amankan slot waktu pilihan Anda dalam waktu kurang dari 60 detik. Pemesanan online kami cepat, mudah, dan aman.</p>
+          <button onclick="goTo('page-booking')" class="mt-10 rounded-xl bg-white px-10 py-4 text-lg font-bold text-primary shadow-xl hover:scale-105 transition-transform">Cek Ketersediaan</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 py-16">
+    <div class="mx-auto max-w-7xl px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div class="col-span-1 md:col-span-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl">sports_soccer</span>
+          <h2 class="text-xl font-black tracking-tight text-slate-900 dark:text-white uppercase">ProFutsal Arena</h2>
+        </div>
+        <p class="mt-6 max-w-sm text-slate-500">Menyediakan lapangan futsal dan fasilitas olahraga berkualitas tinggi sejak 2015. Rumah bagi liga lokal dan pusat pelatihan profesional.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 dark:text-white mb-6">Navigasi</h4>
+        <ul class="space-y-4 text-slate-500">
+          <li><a class="hover:text-primary transition-colors" href="#">Booking Lapangan</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#">Fasilitas</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#">Paket Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 dark:text-white mb-6">Hubungi Kami</h4>
+        <ul class="space-y-4 text-slate-500">
+          <li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary">location_on</span> 123 Stadium Way, Sports District</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">call</span> +1 (555) 012-3456</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">mail</span> hello@profutsalarena.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mx-auto max-w-7xl px-4 mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
+      © 2024 ProFutsal Arena. All rights reserved.
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 2: PESAN LAPANGAN (Futsal3.html)
+     ============================================================ -->
+<div class="page" id="page-booking">
+  <div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark max-w-md mx-auto shadow-2xl overflow-hidden">
+    <!-- Header -->
+    <div class="flex items-center bg-white dark:bg-slate-900 p-4 border-b border-slate-200 dark:border-slate-800 justify-between sticky top-0 z-10">
+      <div onclick="goTo('page-beranda')" class="text-slate-900 dark:text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </div>
+      <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Pesan Lapangan</h2>
+      <div class="flex w-10 items-center justify-end">
+        <button class="flex items-center justify-center rounded-full h-10 w-10 bg-transparent text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span class="material-symbols-outlined">help</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto pb-36">
+      <!-- Court Selection -->
+      <div class="p-4">
+        <h3 class="text-slate-900 dark:text-slate-100 font-bold mb-3 uppercase tracking-wider text-xs">PILIH LAPANGAN</h3>
+        <div class="flex h-12 w-full items-center justify-center rounded-xl bg-slate-200 dark:bg-slate-800 p-1">
+          <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-xs font-semibold transition-all">
+            <span class="truncate">Lapangan 1</span><input checked class="hidden" name="court-select" type="radio" value="L1" onchange="updateCourt('Lapangan 1')"/>
+          </label>
+          <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-xs font-semibold transition-all">
+            <span class="truncate">Lapangan 2</span><input class="hidden" name="court-select" type="radio" value="L2" onchange="updateCourt('Lapangan 2')"/>
+          </label>
+          <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-xs font-semibold transition-all">
+            <span class="truncate">Lapangan 3</span><input class="hidden" name="court-select" type="radio" value="L3" onchange="updateCourt('Lapangan 3')"/>
+          </label>
+          <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-xs font-semibold transition-all">
+            <span class="truncate">Lapangan 4</span><input class="hidden" name="court-select" type="radio" value="L4" onchange="updateCourt('Lapangan 4')"/>
+          </label>
+        </div>
+      </div>
+
+      <!-- Date Picker -->
+      <div class="px-4 pb-4">
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-slate-900 dark:text-slate-100 font-bold uppercase tracking-wider text-xs">PILIH TANGGAL</h3>
+          <span class="text-primary text-sm font-semibold" id="month-display">Maret 2026</span>
+        </div>
+        <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar" id="date-picker"></div>
+      </div>
+
+      <!-- Time Slots -->
+      <div class="px-4 py-2">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-slate-900 dark:text-slate-100 font-bold uppercase tracking-wider text-xs">SLOT TERSEDIA</h3>
+          <div class="flex gap-4">
+            <div class="flex items-center gap-1.5">
+              <div class="size-2.5 rounded-full bg-primary"></div>
+              <span class="text-[10px] font-semibold text-slate-500 uppercase">TERPILIH</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="size-2.5 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+              <span class="text-[10px] font-semibold text-slate-500 uppercase">TERISI</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3" id="slot-grid"></div>
+      </div>
+
+      <!-- Pricing Summary -->
+      <div class="m-4 p-4 rounded-xl bg-primary/10 dark:bg-primary/20 border border-primary/20">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-xs text-primary font-bold uppercase tracking-tight">TOTAL HARGA</p>
+            <p class="text-xl font-bold text-slate-900 dark:text-slate-100">Rp 150.000 <span class="text-xs font-normal text-slate-500">/ jam</span></p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-3xl">sports_soccer</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom -->
+    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+      <div class="px-4 pt-3">
+        <button onclick="goTo('page-detail')" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-primary/30 transition-all flex items-center justify-center gap-2">
+          Pesan Sekarang <span class="material-symbols-outlined text-xl">arrow_forward</span>
+        </button>
+      </div>
+      <!-- Bottom Navigation -->
+      <div class="flex gap-2 px-4 pb-3 pt-2">
+        <a onclick="goTo('page-beranda')" class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 transition-colors cursor-pointer">
+          <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">home</span></div>
+          <p class="text-[10px] font-bold leading-normal uppercase tracking-wider">Beranda</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary transition-colors cursor-pointer">
+          <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">calendar_month</span></div>
+          <p class="text-[10px] font-bold leading-normal uppercase tracking-wider">Pesan</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 transition-colors cursor-pointer">
+          <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">history</span></div>
+          <p class="text-[10px] font-bold leading-normal uppercase tracking-wider">Riwayat</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 transition-colors cursor-pointer">
+          <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">person</span></div>
+          <p class="text-[10px] font-bold leading-normal uppercase tracking-wider">Profil</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 3: DETAIL PEMESANAN (Futsal2.html)
+     ============================================================ -->
+<div class="page" id="page-detail">
+  <div class="relative flex h-auto min-h-screen w-full flex-col max-w-md mx-auto bg-white dark:bg-background-dark shadow-xl overflow-x-hidden">
+    <!-- Header -->
+    <div class="flex items-center bg-white dark:bg-background-dark p-4 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10 justify-between">
+      <div onclick="goTo('page-booking')" class="text-slate-900 dark:text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </div>
+      <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 ml-4">Detail Pemesanan</h2>
+    </div>
+
+    <div class="flex flex-col gap-6 p-4 pb-8">
+      <!-- Court Banner -->
+      <div class="relative w-full h-40 rounded-xl overflow-hidden shadow-sm">
+        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFx32NQDgawi3vTgdsicqiF7gqIGlD-N5JW9sPtK21bLPxPd56ZdM2h2zNIVTo0X3LYWF1x9rEhBR5h9llFPXuGb83AroFnEIQeAth1oJuJdkczJodaJ89gAFwBcpyMEILfWdXnMGBJbDE-r_CHziJwSYuE3KqcOc8mEnQTcFgioF9W8TG-zcxnYRLOfFAYR4ds1aknKxQ0bG149zZp4E2T316dJ3NpA6Zk9xj98ufG-QS5Im4B715p8PPihC4NLm2cAenXAT_Mhxz" alt="Indoor futsal court"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+          <div class="text-white">
+            <p class="text-xs font-semibold uppercase tracking-wider opacity-90">Arena Terpilih</p>
+            <h4 class="text-xl font-bold">Pro Arena Center</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Information -->
+      <div>
+        <h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] pb-4">Informasi Pribadi</h3>
+        <div class="space-y-4">
+          <label class="flex flex-col w-full">
+            <p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-1.5">Nama Lengkap</p>
+            <input id="nama-input" class="form-input flex w-full rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-primary h-12 placeholder:text-slate-400 p-[15px] text-base font-normal transition-all" placeholder="Masukkan nama lengkap Anda" type="text"/>
+          </label>
+          <label class="flex flex-col w-full">
+            <p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-1.5">Nomor WhatsApp</p>
+            <input id="wa-input" class="form-input flex w-full rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-primary h-12 placeholder:text-slate-400 p-[15px] text-base font-normal transition-all" placeholder="e.g. 08123456789" type="tel"/>
+          </label>
+        </div>
+      </div>
+
+      <hr class="border-slate-100 dark:border-slate-800"/>
+
+      <!-- Order Summary -->
+      <div>
+        <h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] pb-4">Ringkasan Pesanan</h3>
+        <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 space-y-4 border border-slate-100 dark:border-slate-800">
+          <div class="flex items-start gap-4">
+            <div class="p-2 bg-primary/10 rounded-lg text-primary"><span class="material-symbols-outlined">calendar_today</span></div>
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Tanggal Pesanan</p>
+              <p class="text-slate-900 dark:text-slate-100 font-semibold" id="detail-tanggal">Senin, 12 Maret 2026</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="p-2 bg-primary/10 rounded-lg text-primary"><span class="material-symbols-outlined">schedule</span></div>
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Waktu Dipilih</p>
+              <p class="text-slate-900 dark:text-slate-100 font-semibold" id="detail-waktu">08:00 - 09:00 (1 Jam)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="p-2 bg-primary/10 rounded-lg text-primary"><span class="material-symbols-outlined">sports_soccer</span></div>
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Nama Lapangan</p>
+              <p class="text-slate-900 dark:text-slate-100 font-semibold" id="detail-lapangan">Lapangan 1</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Summary -->
+      <div class="bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/10">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-slate-600 dark:text-slate-400 text-sm">Harga per jam</span>
+          <span class="text-slate-900 dark:text-slate-100 text-sm font-medium">Rp 150.000</span>
+        </div>
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-slate-600 dark:text-slate-400 text-sm">Biaya Admin</span>
+          <span class="text-slate-900 dark:text-slate-100 text-sm font-medium">Rp 2.500</span>
+        </div>
+        <div class="border-t border-primary/20 pt-3 flex justify-between items-center">
+          <span class="text-slate-900 dark:text-slate-100 font-bold">Total Pembayaran</span>
+          <span class="text-primary text-xl font-extrabold">Rp 152.500</span>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="mt-4 pb-4">
+        <button onclick="goToPayment()" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/25 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+          <span>Lanjutkan ke Pembayaran</span>
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+        <p class="text-center text-slate-400 dark:text-slate-500 text-[11px] mt-4 px-6">
+          Dengan mengklik tombol di atas, Anda menyetujui Ketentuan Layanan dan Kebijakan Pembatalan kami.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 4: PEMBAYARAN (FUSTAL1.html)
+     ============================================================ -->
+<div class="page" id="page-payment">
+  <div class="relative flex h-auto min-h-screen w-full max-w-md mx-auto flex-col bg-white dark:bg-background-dark shadow-xl overflow-x-hidden">
+    <!-- Header -->
+    <div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between border-b border-slate-100 dark:border-slate-800">
+      <div onclick="goTo('page-detail')" class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center cursor-pointer">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </div>
+      <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Pembayaran</h2>
+    </div>
+
+    <!-- Timer Section -->
+    <div class="px-4 pt-6">
+      <h3 class="text-slate-900 dark:text-slate-100 text-sm font-semibold uppercase tracking-wider mb-4 opacity-70">Selesaikan Pembayaran Dalam</h3>
+      <div class="flex gap-4 mb-8">
+        <div class="flex grow basis-0 flex-col items-stretch gap-2">
+          <div class="flex h-16 grow items-center justify-center rounded-xl px-3 bg-slate-100 dark:bg-slate-800">
+            <p class="text-primary text-2xl font-bold" id="t-jam">00</p>
+          </div>
+          <div class="flex items-center justify-center"><p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase">JAM</p></div>
+        </div>
+        <div class="flex grow basis-0 flex-col items-stretch gap-2">
+          <div class="flex h-16 grow items-center justify-center rounded-xl px-3 bg-slate-100 dark:bg-slate-800">
+            <p class="text-primary text-2xl font-bold" id="t-menit">14</p>
+          </div>
+          <div class="flex items-center justify-center"><p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase">MENIT</p></div>
+        </div>
+        <div class="flex grow basis-0 flex-col items-stretch gap-2">
+          <div class="flex h-16 grow items-center justify-center rounded-xl px-3 bg-slate-100 dark:bg-slate-800">
+            <p class="text-primary text-2xl font-bold" id="t-detik">58</p>
+          </div>
+          <div class="flex items-center justify-center"><p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase">DETIK</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Amount -->
+    <div class="px-4 py-6 bg-primary/5 dark:bg-primary/10 border-y border-primary/10 mb-6">
+      <p class="text-slate-500 dark:text-slate-400 text-sm font-medium text-center">Total Pembayaran</p>
+      <h2 class="text-slate-900 dark:text-slate-100 tracking-tight text-3xl font-extrabold leading-tight text-center py-2">Rp 152.500</h2>
+      <div class="flex items-center justify-center gap-2 text-primary cursor-pointer">
+        <span class="text-xs font-bold uppercase">DETAIL</span>
+        <span class="material-symbols-outlined text-sm">expand_more</span>
+      </div>
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="px-4 pb-32">
+      <h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold mb-4">Pilih Metode Pembayaran</h3>
+
+      <!-- QRIS Option -->
+      <div class="mb-6">
+        <div id="qris-btn" onclick="selectPayMethod('qris')" class="flex items-center justify-between p-4 border-2 border-primary rounded-xl bg-primary/5 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border border-slate-200">
+              <span class="material-symbols-outlined text-primary">qr_code_2</span>
+            </div>
+            <div>
+              <p class="font-bold text-slate-900 dark:text-white leading-tight">QRIS</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Gopay, OVO, Dana, LinkAja</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-primary" id="qris-check">check_circle</span>
+        </div>
+        <!-- QR Code -->
+        <div id="qr-box" class="mt-4 flex flex-col items-center bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <img alt="Payment QR Code" class="w-48 h-48 mb-4 border-8 border-white rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArwU1oTUlgakahPY8vyGsxHRDYV0DMAiFs82AWSHyPEyU6b2i7MQ04YuIOkGEz1m3ehiHQ_NK2_8uM0vCL_9L0_maocTgZYDKwjiEA8HRxwRLtAHipB0lh6SaCCk5ZpH3HViWQYW8mtU50P3VogoZe9ef22jCXI0rQAO5dL15ppEPvPZ33_QTsn71UfbUUnwadSbB3fYOXqSne0KHLYWAhxGwSWyE0oMjdzOaRmEzkeiXPCZMMGtx-BcDuD_3w_PPFX3E0mOWeyjdw"/>
+          <p class="text-sm text-slate-500 dark:text-slate-400 text-center">Pindai kode QR ini dengan aplikasi e-wallet pilihan Anda</p>
+          <button class="mt-4 text-primary font-bold text-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">download</span> Simpan Kode QR
+          </button>
+        </div>
+      </div>
+
+      <!-- Virtual Account -->
+      <div>
+        <h4 class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider mb-3">AKUN VIRTUAL</h4>
+        <div class="space-y-3">
+          <div onclick="selectPayMethod('bca')" class="va-option flex items-center justify-between p-4 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-8 bg-slate-100 dark:bg-slate-700 rounded flex items-center justify-center font-bold text-xs text-blue-900 italic">BCA</div>
+              <p class="font-semibold text-slate-900 dark:text-white">Virtual Account BCA</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+          </div>
+          <div onclick="selectPayMethod('mandiri')" class="va-option flex items-center justify-between p-4 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-8 bg-slate-100 dark:bg-slate-700 rounded flex items-center justify-center font-bold text-xs text-yellow-600 italic">Mandiri</div>
+              <p class="font-semibold text-slate-900 dark:text-white">Virtual Account Mandiri</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+          </div>
+          <div onclick="selectPayMethod('bni')" class="va-option flex items-center justify-between p-4 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-8 bg-slate-100 dark:bg-slate-700 rounded flex items-center justify-center font-bold text-xs text-orange-600 italic">BNI</div>
+              <p class="font-semibold text-slate-900 dark:text-white">Virtual Account BNI</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Footer -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md p-4 bg-white dark:bg-background-dark border-t border-slate-100 dark:border-slate-800">
+      <button onclick="confirmPayment()" class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
+        <span>Konfirmasi Pembayaran</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 5: SUKSES
+     ============================================================ -->
+<div class="page" id="page-success">
+  <div class="relative flex h-screen w-full max-w-md mx-auto flex-col items-center justify-center bg-white dark:bg-background-dark shadow-xl px-8 text-center">
+    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+      <span class="material-symbols-outlined text-green-500 text-5xl">check_circle</span>
+    </div>
+    <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-3">Pembayaran Berhasil!</h2>
+    <p class="text-slate-500 dark:text-slate-400 mb-8">Pesanan Anda telah dikonfirmasi. Sampai jumpa di lapangan!</p>
+    <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 w-full mb-8 border border-slate-200 dark:border-slate-800">
+      <p class="text-xs text-slate-500 mb-1">Kode Booking</p>
+      <p class="text-2xl font-black text-primary tracking-widest">PFA-2026-0312</p>
+    </div>
+    <button onclick="goTo('page-beranda')" class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors">
+      Kembali ke Beranda
+    </button>
+  </div>
+</div>
+
+<script>
+  // ===== NAVIGATION =====
+  function goTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ===== STATE =====
+  let selectedCourt = 'Lapangan 1';
+  let selectedSlot = '08:00 - 09:00';
+  let selectedDateStr = 'Senin, 12 Maret 2026';
+  let timerInterval = null;
+  let timerSecs = 14 * 60 + 58;
+
+  // ===== COURT UPDATE =====
+  function updateCourt(name) {
+    selectedCourt = name;
+    document.getElementById('detail-lapangan').textContent = name;
+  }
+
+  // ===== DATE PICKER =====
+  const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  const daysFull = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+  function initDates() {
+    const container = document.getElementById('date-picker');
+    container.innerHTML = '';
+    const base = new Date(2026, 2, 12);
+    document.getElementById('month-display').textContent = months[base.getMonth()] + ' ' + base.getFullYear();
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(base);
+      d.setDate(base.getDate() + i);
+      const el = document.createElement('div');
+      el.className = 'flex flex-col items-center justify-center min-w-[64px] h-20 rounded-xl cursor-pointer transition-all ' + (i === 0 ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700');
+      el.innerHTML = `<span class="text-xs ${i===0?'opacity-80':'text-slate-400'} uppercase font-medium">${days[d.getDay()]}</span><span class="text-xl font-bold ${i===0?'':'text-slate-700 dark:text-slate-300'}">${d.getDate()}</span>`;
+      el.onclick = () => {
+        container.querySelectorAll('div').forEach(x => {
+          x.className = 'flex flex-col items-center justify-center min-w-[64px] h-20 rounded-xl cursor-pointer transition-all bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
+          x.querySelector('span').className = 'text-xs text-slate-400 uppercase font-medium';
+        });
+        el.className = 'flex flex-col items-center justify-center min-w-[64px] h-20 rounded-xl cursor-pointer transition-all bg-primary text-white shadow-lg shadow-primary/20';
+        selectedDateStr = `${daysFull[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+        document.getElementById('detail-tanggal').textContent = selectedDateStr;
+      };
+      container.appendChild(el);
+    }
+  }
+
+  // ===== SLOTS =====
+  const slots = [
+    {time:'08:00 - 09:00', taken: false},
+    {time:'09:00 - 10:00', taken: true},
+    {time:'10:00 - 11:00', taken: false},
+    {time:'11:00 - 12:00', taken: false},
+    {time:'12:00 - 13:00', taken: true},
+    {time:'13:00 - 14:00', taken: false},
+    {time:'14:00 - 15:00', taken: false},
+    {time:'15:00 - 16:00', taken: false},
+  ];
+
+  function initSlots() {
+    const grid = document.getElementById('slot-grid');
+    grid.innerHTML = '';
+    slots.forEach((s, i) => {
+      if (s.taken) {
+        const el = document.createElement('div');
+        el.className = 'flex flex-col items-start p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 opacity-60 cursor-not-allowed';
+        el.innerHTML = `<span class="text-xs font-bold text-slate-400 mb-1">${s.time}</span><span class="text-[10px] font-medium text-slate-400 uppercase">TERISI</span>`;
+        grid.appendChild(el);
+      } else {
+        const el = document.createElement('button');
+        el.className = 'slot-btn flex flex-col items-start p-4 rounded-xl border transition-all text-left ' + (i === 0 ? 'border-2 border-primary bg-primary/5 dark:bg-primary/10 selected' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary');
+        el.innerHTML = `<span class="slot-time-text text-xs font-bold mb-1 ${i===0?'text-primary':'text-slate-700 dark:text-slate-200'}">${s.time}</span><span class="text-[10px] font-medium text-slate-500 uppercase">Tersedia</span>`;
+        el.onclick = () => {
+          document.querySelectorAll('.slot-btn').forEach(b => {
+            b.classList.remove('selected','border-2','border-primary','bg-primary/5');
+            b.classList.add('border-slate-200','bg-white');
+            b.querySelector('.slot-time-text').className = 'slot-time-text text-xs font-bold mb-1 text-slate-700 dark:text-slate-200';
+          });
+          el.classList.add('selected','border-2','border-primary','bg-primary/5');
+          el.querySelector('.slot-time-text').className = 'slot-time-text text-xs font-bold mb-1 text-primary';
+          selectedSlot = s.time;
+          document.getElementById('detail-waktu').textContent = s.time + ' (1 Jam)';
+        };
+        grid.appendChild(el);
+      }
+    });
+  }
+
+  // ===== PAYMENT METHOD =====
+  function selectPayMethod(method) {
+    const qrBox = document.getElementById('qr-box');
+    const qrisBtn = document.getElementById('qris-btn');
+    document.querySelectorAll('.va-option').forEach(v => {
+      v.classList.remove('border-primary', 'border-2', 'bg-primary/5');
+      v.classList.add('border-slate-200');
+    });
+    if (method === 'qris') {
+      qrisBtn.className = 'flex items-center justify-between p-4 border-2 border-primary rounded-xl bg-primary/5 cursor-pointer';
+      qrBox.style.display = 'flex';
+      qrBox.style.flexDirection = 'column';
+    } else {
+      qrisBtn.className = 'flex items-center justify-between p-4 border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer hover:bg-slate-50 transition-all';
+      qrBox.style.display = 'none';
+      event.currentTarget.classList.remove('border-slate-200');
+      event.currentTarget.classList.add('border-2', 'border-primary', 'bg-primary/5');
+    }
+  }
+
+  // ===== TIMER =====
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerSecs = 14 * 60 + 58;
+    timerInterval = setInterval(() => {
+      timerSecs--;
+      if (timerSecs < 0) { clearInterval(timerInterval); return; }
+      const m = Math.floor(timerSecs / 60);
+      const s = timerSecs % 60;
+      document.getElementById('t-menit').textContent = String(m).padStart(2,'0');
+      document.getElementById('t-detik').textContent = String(s).padStart(2,'0');
+    }, 1000);
+  }
+
+  // ===== GO TO PAYMENT =====
+  function goToPayment() {
+    const nama = document.getElementById('nama-input').value.trim();
+    const wa = document.getElementById('wa-input').value.trim();
+    if (!nama || !wa) {
+      alert('Harap isi Nama Lengkap dan Nomor WhatsApp terlebih dahulu.');
+      return;
+    }
+    goTo('page-payment');
+    startTimer();
+  }
+
+  // ===== CONFIRM PAYMENT =====
+  function confirmPayment() {
+    clearInterval(timerInterval);
+    goTo('page-success');
+  }
+
+  // ===== INIT =====
+  initDates();
+  initSlots();
+</script>
+</body>
+</html>
